@@ -9,22 +9,12 @@ local S
 
 if minetest.get_translator ~= nil then
 	S = minetest.get_translator("simple_skins")
-else
-	if minetest.get_modpath("intllib") then
-		dofile(minetest.get_modpath("intllib").."/init.lua")
-		if intllib.make_gettext_pair then
-			gettext, ngettext = intllib.make_gettext_pair() -- new gettext method
-		else
-			gettext = intllib.Getter() -- old text file method
-		end
-		S = gettext
-	else -- boilerplate function
-		S = function(str, ...)
-			local args = {...}
-			return str:gsub("@%d", function(match)
-				return args[tonumber(match:sub(2))]
-			end)
-		end
+else -- boilerplate function
+	S = function(str, ...)
+		local args = {...}
+		return str:gsub("@%d", function(match)
+			return args[tonumber(match:sub(2))]
+		end)
 	end
 end
 
@@ -119,9 +109,8 @@ if data and data ~= "" then
 end
 
 
--- check for minetest 5.x compatibility
+-- check for minetest 5.4 compatibility
 local is_54 = minetest.has_feature("direct_velocity_on_players")
-local is_50 = minetest.has_feature("object_use_texture_alpha")
 
 
 -- create formspec for skin selection page
@@ -229,14 +218,9 @@ skins.event_CHG = function(event, player)
 
 	skins.update_player_skin(player)
 
-	if is_50 then
+	local meta = player:get_meta()
 
-		local meta = player:get_meta()
-
-		meta:set_string("simple_skins:skin", skins.skins[name])
-	else
-		player:set_attribute("simple_skins:skin", skins.skins[name])
-	end
+	meta:set_string("simple_skins:skin", skins.skins[name])
 end
 
 
@@ -244,16 +228,8 @@ end
 minetest.register_on_joinplayer(function(player)
 
 	local name = player:get_player_name() ; if not name then return end
-	local skin
-
-	if is_50 then
-
-		local meta = player:get_meta()
-
-		skin = meta:get_string("simple_skins:skin")
-	else
-		skin = player:get_attribute("simple_skins:skins")
-	end
+	local meta = player:get_meta()
+	local skin = meta:get_string("simple_skins:skin")
 
 	-- do we already have a skin in player attributes?
 	if skin and skin ~= "" then
@@ -296,14 +272,9 @@ minetest.register_chatcommand("setskin", {
 
 		skins.update_player_skin(player)
 
-		if is_50 then
+		local meta = player:get_meta()
 
-			local meta = player:get_meta()
-
-			meta:set_string("simple_skins:skin", skins.skins[playername])
-		else
-			player:set_attribute("simple_skins:skin", skins.skins[playername])
-		end
+		meta:set_string("simple_skins:skin", skins.skins[playername])
 
 		minetest.chat_send_player(playername,
 				S("Your skin has been set to") .. " character_" .. skin)
