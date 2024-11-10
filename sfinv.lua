@@ -1,5 +1,5 @@
 
-local S = skins.translate
+local S = minetest.get_translator("simple_skins")
 
 
 if skins.default_skin_tab then
