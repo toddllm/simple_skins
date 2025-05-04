@@ -1,5 +1,5 @@
 
-local S = minetest.get_translator("simple_skins")
+local S = core.get_translator("simple_skins")
 
 
 if skins.default_skin_tab then
@@ -15,7 +15,7 @@ if skins.default_skin_tab then
 
 		on_player_receive_fields = function(self, player, context, fields)
 
-			local event = minetest.explode_textlist_event(fields["skins_set"])
+			local event = core.explode_textlist_event(fields["skins_set"])
 
 			if event.type == "CHG" then
 

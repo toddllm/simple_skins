@@ -1,15 +1,15 @@
 
-local S = minetest.get_translator("simple_skins")
+local S = core.get_translator("simple_skins")
 
 
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
 
 	inventory_plus.register_button(player, "skins", S("Skins"), 0,
 			"inventory_plus_skins.png")
 end)
 
 
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
 
 	if skins.sfinv then
 
@@ -24,7 +24,7 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
 				.. "button[0,.75;2,.5;main;" .. S("Back") .. "]")
 		end
 
-		local event = minetest.explode_textlist_event(fields["skins_set"])
+		local event = core.explode_textlist_event(fields["skins_set"])
 
 		if event.type == "CHG" then
 

@@ -1,5 +1,5 @@
 
-local S = minetest.get_translator("simple_skins")
+local S = core.get_translator("simple_skins")
 
 
 unified_inventory.register_button("skins", {
@@ -14,7 +14,7 @@ unified_inventory.register_page("skins", {
 	get_formspec = function(player, perplayer_formspec)
 
 		local formheadery =  perplayer_formspec.form_header_y
-		local F = minetest.formspec_escape
+		local F = core.formspec_escape
 		local player_name = player:get_player_name()
 		local formspec = "label[0," .. formheadery .. ";" .. F(S("Skins")) .."]"
 
@@ -26,7 +26,7 @@ unified_inventory.register_page("skins", {
 })
 
 
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
 
 	if skins.sfinv then
 
@@ -36,7 +36,7 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
 			unified_inventory.set_inventory_formspec(player, "skins")
 		end
 
-		local event = minetest.explode_textlist_event(fields["skins_set"])
+		local event = core.explode_textlist_event(fields["skins_set"])
 
 		if event.type == "CHG" then
 
