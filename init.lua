@@ -152,37 +152,11 @@ skins.formspec.main = function(name)
 	return formspec
 end
 
--- Read the image size from a PNG file. (returns width, height)
-
-local PNG_HDR = string.char(0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A)
-local function read_image_size(filename)
-
-	local f = io.open(filename, "rb")
-
-	if not f then return end
-
-	f:seek("set", 0x0)
-
-	local hdr = f:read(string.len(PNG_HDR))
-
-	if hdr ~= PNG_HDR then
-		f:close() ; return
-	end
-
-	f:seek("set", 0x13) ; local ws = f:read(1)
-	f:seek("set", 0x17) ; local hs = f:read(1)
-	f:close()
-
-	return ws:byte(), hs:byte()
-end
-
 -- update player skin
 
 skins.update_player_skin = function(player)
 
-	if not player then
-		return
-	end
+	if not player then return end
 
 	local name = player:get_player_name()
 
@@ -223,11 +197,12 @@ core.register_on_joinplayer(function(player)
 
 	-- do we already have a skin in player attributes?
 	if skin and skin ~= "" then
+
 		skins.skins[name] = skin
 
-	-- otherwise use skin from simple_skins.mt file or default if not set
+	-- otherwise use skin from simple_skins.mt file if loaded or default if not set
 	elseif not skins.skins[name] then
-		skins.skins[name] = "character_1"
+		skins.skins[name] = "character"
 	end
 
 	skins.update_player_skin(player)
